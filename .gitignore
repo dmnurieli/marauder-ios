@@ -1,0 +1,10 @@
+build/
+build-device/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+*.bin
+manuf.txt
+.venv/
+*.log

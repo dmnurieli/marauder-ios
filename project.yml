@@ -1,0 +1,76 @@
+name: MarauderMobile
+options:
+  bundleIdPrefix: com.dmnurieli
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    SWIFT_STRICT_CONCURRENCY: minimal
+
+targets:
+  MarauderMobile:
+    type: application
+    platform: iOS
+    sources:
+      - path: MarauderMobile
+      - path: manuf.txt
+        buildPhase: resources
+        optional: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dmnurieli.maraudermobile
+        PRODUCT_NAME: Marauder
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+    info:
+      path: MarauderMobile/Info.plist
+      properties:
+        CFBundleDisplayName: Marauder
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSLocalNetworkUsageDescription: Marauder talks to your ESP32-S3 bridge on the local network.
+        NSBonjourServices:
+          - _marauder._tcp
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoads: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+
+  MarauderMobileTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: MarauderMobileTests
+    dependencies:
+      - target: MarauderMobile
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dmnurieli.maraudermobile.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Marauder.app/Marauder
+        BUNDLE_LOADER: $(TEST_HOST)
+
+schemes:
+  MarauderMobile:
+    build:
+      targets:
+        MarauderMobile: all
+        MarauderMobileTests: [test]
+    test:
+      targets:
+        - MarauderMobileTests
